@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gpu-inventory"
+version = "0.1.0"
+description = "Inventory local GPUs, CUDA capability, memory, drivers and framework visibility for AI workloads."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "piolpro"}]
+
+[project.scripts]
+gpu-inventory = "gpu_inventory.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
