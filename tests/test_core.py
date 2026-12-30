@@ -15,5 +15,15 @@ class InventoryTests(unittest.TestCase):
         self.assertEqual(classify_vram(24576), "30b-class-quants")
         self.assertEqual(classify_vram(0), "unknown")
 
+    def test_standard_nvidia_query(self):
+        from unittest.mock import patch
+        import subprocess
+        from gpu_inventory.core import nvidia_smi_report
+        def run(args, **kwargs):
+            self.assertNotIn("cuda_version", args[1])
+            return subprocess.CompletedProcess(args, 0, "index, name, memory.total [MiB], memory.used [MiB], driver_version\n0, GPU, 8192 MiB, 10 MiB, 550.1\n", "")
+        with patch("shutil.which", return_value="/mock/nvidia-smi"), patch("subprocess.run", side_effect=run):
+            self.assertEqual(nvidia_smi_report()["gpus"][0]["vram_tier"], "7b-class-quants")
+
 if __name__ == "__main__":
     unittest.main()

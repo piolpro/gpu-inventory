@@ -39,7 +39,8 @@ def nvidia_smi_report():
     exe = shutil.which("nvidia-smi")
     if not exe:
         return {"available": False, "gpus": [], "error": "nvidia-smi not found"}
-    query = "index,name,memory.total,memory.used,driver_version,cuda_version"
+    # CUDA compatibility is not a portable per-GPU query field.
+    query = "index,name,memory.total,memory.used,driver_version"
     try:
         proc = subprocess.run([exe, "--query-gpu=" + query, "--format=csv"], capture_output=True, text=True, timeout=10)
     except (OSError, subprocess.TimeoutExpired) as exc:
